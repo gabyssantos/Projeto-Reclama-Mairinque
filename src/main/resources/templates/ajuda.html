@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ajuda - Reclama Mairinque</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .ajuda-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .ajuda-titulo {
+            color: #1F4EA3;
+            font-weight: bold;
+        }
+
+        .ajuda-subtitulo {
+            color: #667085;
+            font-size: 16px;
+        }
+
+        .ajuda-card {
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .ajuda-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .ajuda-card i {
+            font-size: 32px;
+            color: #1F4EA3;
+        }
+
+        .ajuda-card h5 {
+            color: #1F4EA3;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .ajuda-card p,
+        .ajuda-card li {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .ajuda-card ul,
+        .ajuda-card ol {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .ajuda-destaque {
+            background: #fff;
+            border-left: 5px solid #F2C230;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        .ajuda-destaque h5 {
+            color: #1F4EA3;
+            font-weight: bold;
+        }
+
+        .ajuda-destaque p {
+            color: #667085;
+            margin-bottom: 0;
+        }
+
+        .btn-inicio {
+            background: #1F4EA3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 25px;
+            font-weight: bold;
+        }
+
+        .btn-inicio:hover {
+            background: #163b80;
+            color: white;
+        }
+
+.link-ajuda:hover {
+    background-color: #eaf0ff;
+    color: #1F4EA3;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- MENU: MANTIDO -->
+<div th:replace="~{fragments/menu :: menu-content}"></div>
+
+<main class="ajuda-container">
+
+    <!-- TÍTULO -->
+    <div class="text-center mb-5">
+        <h1 class="ajuda-titulo">Central de Ajuda</h1>
+
+        <p class="ajuda-subtitulo">
+            Encontre orientações para utilizar o Reclama Mairinque
+            e acompanhar suas solicitações.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- REGISTRAR RECLAMAÇÃO -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-file-earmark-plus"></i>
+
+                <h5>Como registrar uma reclamação?</h5>
+
+                <p>Para registrar uma ocorrência, siga os passos:</p>
+
+                <ol>
+                    <li>Acesse a opção de registrar reclamação.</li>
+                    <li>Descreva o problema encontrado.</li>
+                    <li>Informe o endereço da ocorrência.</li>
+                    <li>Adicione uma foto, se possível.</li>
+                    <li>Envie sua solicitação.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ACOMPANHAR -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-search"></i>
+
+                <h5>Como acompanhar minhas reclamações?</h5>
+
+                <p>
+                    Acesse seu perfil e entre na opção
+                    <strong>Minhas reclamações</strong>.
+                    Nessa área, você poderá consultar as ocorrências
+                    registradas e verificar as atualizações de cada uma.
+                </p>
+            </div>
+        </div>
+
+        <!-- STATUS -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-clipboard-check"></i>
+
+                <h5>O que significam os status?</h5>
+
+                <ul>
+                    <li><strong>Rascunho:</strong> reclamação ainda não aprovada.</li>
+                    <li><strong>Aprovado:</strong> reclamação aprovada para acompanhamento.</li>
+                    <li><strong>Em andamento:</strong> solicitação em atendimento.</li>
+                    <li><strong>Recusado:</strong> reclamação não aprovada.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PERFIL -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-person-circle"></i>
+
+                <h5>Como atualizar meus dados?</h5>
+
+                <p>
+                    Acesse seu perfil clicando na foto localizada
+                    no menu superior. Na área de perfil, você poderá
+                    consultar e atualizar suas informações pessoais,
+                    endereço e foto.
+                </p>
+            </div>
+        </div>
+
+        <!-- DÚVIDAS FREQUENTES -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-question-circle"></i>
+
+                <h5>Dúvidas frequentes</h5>
+
+                <p><strong>Posso adicionar fotos?</strong></p>
+                <p>Sim. As fotos ajudam a demonstrar o problema relatado.</p>
+
+                <p><strong>Posso registrar mais de uma ocorrência?</strong></p>
+                <p>Sim. Você pode registrar diferentes problemas da cidade.</p>
+
+                <p><strong>Posso acompanhar uma reclamação enviada?</strong></p>
+                <p>Sim. Consulte a área Minhas reclamações.</p>
+            </div>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="col-md-6">
+            <div class="ajuda-card">
+                <i class="bi bi-envelope"></i>
+
+                <h5>Precisa de mais ajuda?</h5>
+
+                <p>
+                    Se sua dúvida não foi respondida nesta página,
+                    procure os canais oficiais de atendimento
+                    da Prefeitura de Mairinque.
+                </p>
+
+                <p>
+                    Utilize os meios oficiais para obter informações
+                    sobre os serviços municipais.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DESTAQUE -->
+    <div class="ajuda-destaque">
+        <h5>
+            <i class="bi bi-megaphone"></i>
+            Sua participação faz a diferença!
+        </h5>
+
+        <p>
+            O Reclama Mairinque busca facilitar a comunicação
+            entre os cidadãos e o município, contribuindo para
+            uma cidade melhor para todos.
+        </p>
+    </div>
+
+    <!-- VOLTAR -->
+    <div class="text-center mt-5">
+        <a th:href="@{/}" class="btn btn-inicio">
+            <i class="bi bi-house"></i>
+            Voltar ao início
+        </a>
+    </div>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="text-center text-white py-3"
+        style="background-color: #1F4EA3;">
+    © 2027 Reclama Mairinque - Licença MIT.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

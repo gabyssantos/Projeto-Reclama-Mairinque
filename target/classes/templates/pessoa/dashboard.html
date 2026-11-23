@@ -84,14 +84,20 @@
         <!-- PARTE INFERIOR -->
         <div class="sidebar-bottom">
 
-            <a href="#"
-               class="menu-item">
+            <a th:href="@{/ajuda}"
+               style="display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-left: 17px;
+          padding: 12px 0;
+          color: #52627a;
+          font-size: 15px;
+          text-decoration: none;">
 
-                <i class="bi bi-question-circle"></i>
+                <i class="bi bi-question-circle" style="font-size: 18px;"></i>
                 <span>Ajuda</span>
 
             </a>
-
 
             <a th:href="@{/login/logout}"
                class="menu-item logout">
