@@ -26,4 +26,7 @@ public interface OcorrenciaRepository extends JpaRepository<Ocorrencia, Long> {
     List<Ocorrencia> findByStatusOcorrenciaOrderByIdDesc(
             StatusOcorrencia statusOcorrencia
     );
+    List<Ocorrencia> findByStatusOcorrenciaInOrderByIdDesc(
+            List<StatusOcorrencia> statusOcorrencias
+    );
 }

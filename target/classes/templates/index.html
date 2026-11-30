@@ -5,341 +5,596 @@
 </head>
 
 <body>
-    <div class="container-fluid p-0 m-0">
+<div class="container-fluid p-0 m-0">
 
-        <div th:fragment="menu-content">
+    <!-- MENU -->
+    <div th:fragment="menu-content">
 
-            <nav class="navbar navbar-expand-lg"
-                 style="background-color: #1F4EA3; min-height: 80px;" >
+        <nav class="navbar navbar-expand-lg"
+             style="background-color: #1F4EA3; min-height: 80px;">
 
-                <div class="container-fluid px-4">
+            <div class="container-fluid px-4">
 
-                    <!-- LOGO -->
-                    <a class="navbar-brand" th:href="@{/}">
-                        <img th:src="@{/img/logo.png}"
-                             alt="Reclama Mairinque"
-                             title="Reclama Mairinque"
-                             style="width: 200px; max-height: 75px; object-fit: contain;">
-                    </a>
+                <a class="navbar-brand" th:href="@{/}">
+                    <img th:src="@{/img/logo.png}"
+                         alt="Reclama Mairinque"
+                         title="Reclama Mairinque"
+                         style="width: 200px; max-height: 75px; object-fit: contain;">
+                </a>
 
-                    <!-- BOTÃO CELULAR -->
-                    <button class="navbar-toggler"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#menuPrincipal"
-                            aria-controls="menuPrincipal"
-                            aria-expanded="false"
-                            aria-label="Abrir menu">
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
 
-                        <span class="navbar-toggler-icon"></span>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                        <!-- NÃO LOGADO -->
+                        <th:block th:if="${session.pessoaLogada == null}">
+
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold"
+                                   th:href="@{/login}">
+                                    Entrar
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold"
+                                   th:href="@{/pessoa/cadastro}"
+                                   style="background-color: #F2C230;
+                                          color: #000;
+                                          border-radius: 8px;
+                                          padding: 10px 20px;">
+                                    Criar conta
+                                </a>
+                            </li>
+
+                        </th:block>
+
+                        <!-- LOGADO -->
+                        <th:block th:if="${session.pessoaLogada != null}">
+
+                            <li class="nav-item">
+
+                                <a th:href="@{/pessoa/dashboard}"
+                                   title="Meu perfil"
+                                   class="d-flex align-items-center">
+
+                                    <img th:if="${session.pessoaLogada.foto != null
+                                                 and !session.pessoaLogada.foto.isEmpty()}"
+                                         th:src="${session.pessoaLogada.foto}"
+                                         alt="Foto de perfil"
+                                         class="rounded-circle"
+                                         style="width: 45px;
+                                                height: 45px;
+                                                object-fit: cover;
+                                                border: 2px solid #F2C230;">
+
+                                    <img th:unless="${session.pessoaLogada.foto != null
+                                                     and !session.pessoaLogada.foto.isEmpty()}"
+                                         th:src="@{/img/perfil-padrao.png}"
+                                         alt="Foto de perfil"
+                                         class="rounded-circle"
+                                         style="width: 45px;
+                                                height: 45px;
+                                                object-fit: cover;
+                                                border: 2px solid #F2C230;">
+
+                                </a>
+                            </li>
+
+                        </th:block>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- CARROSSEL PRINCIPAL -->
+    <div class="imgs-reclamacoes-mk w-100">
+
+        <div id="carouselExample"
+             class="carousel slide carousel-fade position-relative"
+             data-bs-ride="carousel"
+             data-bs-interval="5000"
+             style="height: calc(100vh - 100px);">
+
+            <div class="carousel-inner h-100">
+
+                <div class="position-absolute top-50 start-50 translate-middle text-center w-100 px-3"
+                     style="z-index: 5;">
+
+                    <h1 class="display-3 fw-bold text-white"
+                        style="text-shadow: 2px 2px 6px #000;">
+                        Reclama Mairinque
+                    </h1>
+
+                    <h2 class="fs-3 fw-semibold text-white"
+                        style="text-shadow: 2px 2px 6px #000;">
+                        Participe da melhoria do seu município
+                    </h2>
+
+                </div>
+
+                <div class="carousel-item active h-100">
+                    <img th:src="@{/img/estacao.png}"
+                         class="d-block w-100 h-100"
+                         alt="Estação de Mairinque"
+                         style="object-fit: cover;">
+                </div>
+
+                <div class="carousel-item h-100">
+                    <img th:src="@{/img/igreja.png}"
+                         class="d-block w-100 h-100"
+                         alt="Igreja de Mairinque"
+                         style="object-fit: cover;">
+                </div>
+
+                <div class="carousel-item h-100">
+                    <img th:src="@{/img/mairinquecolor.png}"
+                         class="d-block w-100 h-100"
+                         alt="Mairinque"
+                         style="object-fit: cover;">
+                </div>
+
+            </div>
+
+            <!-- BOTÃO -->
+            <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4"
+                 style="z-index: 10;">
+
+                <a th:href="@{/login}"
+                   class="btn btn-warning btn-lg px-5 py-3 shadow fw-semibold">
+                    FAÇA SUA RECLAMAÇÃO
+                </a>
+
+            </div>
+
+            <!-- CONTROLES -->
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#carouselExample"
+                    data-bs-slide="prev">
+
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#carouselExample"
+                    data-bs-slide="next">
+
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Próxima</span>
+            </button>
+
+        </div>
+    </div>
+
+    <div class="container py-5">
+
+        <!-- COMO FUNCIONA -->
+        <section class="container py-5">
+
+            <h2 class="text-center fw-bold mb-3">
+                Como funciona?
+            </h2>
+
+            <p class="text-center mb-5">
+                Participar da melhoria de Mairinque é simples!
+                Veja como utilizar o Reclama Mairinque.
+            </p>
+
+            <div class="row justify-content-center g-4">
+
+                <div class="col-md-4">
+                    <div class="card h-100 text-center border-0 shadow-sm p-4">
+
+                        <div class="mb-3">
+                            <i class="bi bi-file-earmark-plus"
+                               style="font-size: 45px; color: #1F4EA3;"></i>
+                        </div>
+
+                        <h5 class="fw-bold">1. Registre sua reclamação</h5>
+
+                        <p class="text-muted">
+                            Descreva o problema, informe o endereço
+                            e adicione uma foto para ajudar na identificação.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 text-center border-0 shadow-sm p-4">
+
+                        <div class="mb-3">
+                            <i class="bi bi-search"
+                               style="font-size: 45px; color: #1F4EA3;"></i>
+                        </div>
+
+                        <h5 class="fw-bold">2. Acompanhe a situação</h5>
+
+                        <p class="text-muted">
+                            Acesse sua conta e acompanhe as atualizações
+                            e o andamento da sua reclamação.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 text-center border-0 shadow-sm p-4">
+
+                        <div class="mb-3">
+                            <i class="bi bi-people"
+                               style="font-size: 45px; color: #1F4EA3;"></i>
+                        </div>
+
+                        <h5 class="fw-bold">3. Participe da melhoria</h5>
+
+                        <p class="text-muted">
+                            Ajude a dar visibilidade aos problemas
+                            e contribua para uma cidade melhor.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section class="py-4">
+
+            <h2 class="text-center mb-4">Estatísticas</h2>
+
+            <p class="text-center">
+                Confira os números das reclamações registradas em nosso portal.
+            </p>
+
+            <div class="row justify-content-center g-4">
+
+                <!-- REGISTRADAS -->
+                <div class="col-md-4">
+                    <div class="card border-primary text-bg-primary mb-3">
+                        <div class="card-body text-center">
+
+                            <h5 class="card-title">
+                                Reclamações registradas
+                            </h5>
+
+                            <h2 class="card-text">
+                                <span class="badge text-bg-light w-100"
+                                      th:text="${totalRegistradas}">0</span>
+                            </h2>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EM ANDAMENTO -->
+                <div class="col-md-4">
+                    <div class="card border-warning text-bg-warning mb-3">
+                        <div class="card-body text-center">
+
+                            <h5 class="card-title">Em andamento</h5>
+
+                            <h2 class="card-text">
+                                <span class="badge text-bg-light w-100"
+                                      th:text="${totalEmAndamento}">0</span>
+                            </h2>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- APROVADAS -->
+                <div class="col-md-4">
+                    <div class="card border-success text-bg-success mb-3">
+                        <div class="card-body text-center">
+
+                            <h5 class="card-title">Aprovadas</h5>
+
+                            <h2 class="card-text">
+                                <span class="badge text-bg-light w-100"
+                                      th:text="${totalAprovadas}">0</span>
+                            </h2>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ÚLTIMAS RECLAMAÇÕES -->
+        <section class="py-5">
+
+            <h2 class="text-center fw-bold mb-3">
+                Últimas Reclamações
+            </h2>
+
+            <p class="text-center text-muted mb-4">
+                Acompanhe os problemas identificados em nosso município.
+            </p>
+
+            <!-- CARROSSEL DE RECLAMAÇÕES -->
+            <div th:if="${not #lists.isEmpty(reclamacoes)}">
+
+                <div class="reclamacoes-container">
+
+                    <!-- SETA ESQUERDA -->
+                    <button type="button"
+                            class="seta-reclamacoes"
+                            onclick="moverReclamacoes(-1)"
+                            aria-label="Reclamações anteriores">
+                        &#10094;
                     </button>
 
 
-                    <!-- LINKS -->
-                    <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <!-- ÁREA DOS CARDS -->
+                    <div class="reclamacoes-viewport">
 
-                        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <div id="listaReclamacoes"
+                             class="reclamacoes-track">
 
-                            <!-- QUANDO NÃO ESTIVER LOGADO -->
-                            <th:block th:if="${session.pessoaLogada == null}">
+                            <div th:each="reclamacao : ${reclamacoes}"
+                                 class="card reclamacao-card border-0 shadow-sm">
 
-                                <li class="nav-item">
-                                    <a class="nav-link text-white fw-semibold"
-                                       th:href="@{/login}">
-                                        Entrar
-                                    </a>
-                                </li>
+                                <!-- FOTO OU IMAGEM PADRÃO -->
+                                <img th:src="${reclamacao.fotoOcorrencia != null
+                                             and !reclamacao.fotoOcorrencia.isEmpty()}
+                                             ? @{/foto_ocorrencia/{arquivo}(arquivo=${reclamacao.fotoOcorrencia})}
+                                             : 'https://placehold.co/600x400?text=Ocorr%C3%AAncia%20Sem%20Imagem'"
+                                     class="card-img-top foto-reclamacao"
+                                     alt="Foto da reclamação">
 
-                                <li class="nav-item">
-                                    <a class="nav-link fw-semibold"
-                                       th:href="@{/pessoa/cadastro}"
-                                       style="background-color: #F2C230;
-                          color: #000;
-                          border-radius: 8px;
-                          padding: 10px 20px;">
-                                        Criar conta
-                                    </a>
-                                </li>
+                                <!-- INFORMAÇÕES -->
+                                <div class="card-body">
 
-                            </th:block>
+                                    <h5 class="card-title fw-bold"
+                                        th:text="${reclamacao.categoriaOcorrencia}">
+                                    </h5>
 
-                            <!-- QUANDO ESTIVER LOGADO -->
-                            <th:block th:if="${session.pessoaLogada != null}">
+                                    <p class="card-text text-muted reclamacao-descricao"
+                                       th:text="${reclamacao.descricaoOcorrencia}">
+                                    </p>
 
-                                <li class="nav-item">
+                                    <!-- LOCALIZAÇÃO -->
+                                    <p class="mb-2">
 
-                                    <a th:href="@{/pessoa/dashboard}"
-                                       title="Meu perfil"
-                                       class="d-flex align-items-center">
+                                        <i class="bi bi-geo-alt-fill"
+                                           style="color: #1F4EA3;"></i>
 
-                                        <img th:if="${session.pessoaLogada.foto != null
-                                  and !session.pessoaLogada.foto.isEmpty()}"
-                                             th:src="${session.pessoaLogada.foto}"                                             alt="Foto de perfil"
-                                             class="rounded-circle"
-                                             style="width: 45px;
-                                height: 45px;
-                                object-fit: cover;
-                                border: 2px solid #F2C230;">
+                                        <span th:text="${reclamacao.rua}"></span>
 
-                                        <img th:unless="${session.pessoaLogada.foto != null
-                                      and !session.pessoaLogada.foto.isEmpty()}"
-                                             th:src="@{/img/perfil-padrao.png}"
-                                             alt="Foto de perfil"
-                                             class="rounded-circle"
-                                             style="width: 45px;
-                                height: 45px;
-                                object-fit: cover;
-                                border: 2px solid #F2C230;">
+                                        <span th:if="${reclamacao.bairro != null
+                                                      and !reclamacao.bairro.isEmpty()}">
+                                            - <span th:text="${reclamacao.bairro}"></span>
+                                        </span>
 
-                                    </a>
+                                    </p>
 
-                                </li>
+                                    <!-- DATA -->
+                                    <p class="text-muted small mb-3"
+                                       th:if="${reclamacao.dataOcorrencia != null}">
 
-                            </th:block>
+                                        <i class="bi bi-calendar"></i>
 
-                        </ul>
+                                        <span th:text="${#temporals.format(reclamacao.dataOcorrencia, 'dd/MM/yyyy')}">
+                                        </span>
 
+                                    </p>
+
+                                    <!-- STATUS -->
+                                    <span th:if="${reclamacao.statusOcorrencia.name() == 'APROVADO'}"
+                                          class="badge bg-success">
+                                        Aprovada
+                                    </span>
+
+                                    <span th:if="${reclamacao.statusOcorrencia.name() == 'EM_ANDAMENTO'}"
+                                          class="badge bg-warning text-dark">
+                                        Em andamento
+                                    </span>
+
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
 
+                    <!-- SETA DIREITA -->
+
+                    <button type="button"
+                            class="seta-reclamacoes"
+                            onclick="moverReclamacoes(1)"
+                            aria-label="Próximas reclamações">
+                        &#10095;
+                    </button>
 
                 </div>
-
-            </nav>
-
-        </div>
-
-
-        <div class="imgs-reclamacoes-mk w-100">
-
-            <div id="carouselExample"
-                 class="carousel slide carousel-fade position-relative"
-                 data-bs-ride="carousel"
-                 data-bs-interval="5000"
-                 style="height: calc(100vh - 100px);">
-
-                <div class="carousel-inner h-100">
-
-                    <!-- TEXTO SOBRE AS IMAGENS -->
-                    <div class="position-absolute top-50 start-50 translate-middle text-center w-100 px-3"
-                         style="z-index: 5;">
-
-                        <h1 class="display-3 fw-bold text-white"
-                            style="text-shadow: 2px 2px 6px #000;">
-                            Reclama Mairinque
-                        </h1>
-
-                        <h2 class="fs-3 fw-semibold text-white"
-                            style="text-shadow: 2px 2px 6px #000;">
-                            Participe da melhoria do seu município
-                        </h2>
-
-                    </div>
-
-                    <div class="carousel-item active h-100">
-                        <img th:src="@{/img/estacao.png}"
-                             class="d-block w-100 h-100"
-                             alt="Estação de Mairinque"
-                             style="object-fit: cover;">
-                    </div>
-
-                    <div class="carousel-item h-100">
-                        <img th:src="@{/img/igreja.png}"
-                             class="d-block w-100 h-100"
-                             alt="Igreja de Mairinque"
-                             style="object-fit: cover;">
-                    </div>
-
-                    <div class="carousel-item h-100">
-                        <img th:src="@{/img/mairinquecolor.png}"
-                             class="d-block w-100 h-100"
-                             alt="Mairinque"
-                             style="object-fit: cover;">
-                    </div>
-
-                </div>
-
-                <!-- BOTÃO -->
-                <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4"
-                     style="z-index: 10;">
-
-                    <a th:href="@{/login}"
-                       class="btn btn-warning btn-lg px-5 py-3 shadow fw-semibold">
-                        FAÇA SUA RECLAMAÇÃO
-                    </a>
-
-                </div>
-
-                <!-- VOLTAR -->
-                <button class="carousel-control-prev"
-                        type="button"
-                        data-bs-target="#carouselExample"
-                        data-bs-slide="prev">
-
-                    <span class="carousel-control-prev-icon"></span>
-                    <span class="visually-hidden">Anterior</span>
-
-                </button>
-
-                <!-- AVANÇAR -->
-                <button class="carousel-control-next"
-                        type="button"
-                        data-bs-target="#carouselExample"
-                        data-bs-slide="next">
-
-                    <span class="carousel-control-next-icon"></span>
-                    <span class="visually-hidden">Próxima</span>
-
-                </button>
 
             </div>
 
-        </div>
+            <!-- SEM RECLAMAÇÕES -->
+            <div th:if="${#lists.isEmpty(reclamacoes)}"
+                 class="text-center text-muted py-4">
 
-            <div class="container py-5">
+                <i class="bi bi-chat-square-text"
+                   style="font-size: 40px;"></i>
 
-
-                <!-- COMO FUNCIONA -->
-                <section class="container py-5">
-
-                    <h2 class="text-center fw-bold mb-3">
-                        Como funciona?
-                    </h2>
-
-                    <p class="text-center mb-5">
-                        Participar da melhoria de Mairinque é simples!
-                        Veja como utilizar o Reclama Mairinque.
-                    </p>
-
-                    <div class="row justify-content-center g-4">
-
-                        <!-- ETAPA 1 -->
-                        <div class="col-md-4">
-                            <div class="card h-100 text-center border-0 shadow-sm p-4">
-
-                                <div class="mb-3">
-                                    <i class="bi bi-file-earmark-plus"
-                                       style="font-size: 45px; color: #1F4EA3;"></i>
-                                </div>
-
-                                <h5 class="fw-bold">1. Registre sua reclamação</h5>
-
-                                <p class="text-muted">
-                                    Descreva o problema, informe o endereço
-                                    e adicione uma foto para ajudar na identificação.
-                                </p>
-
-                            </div>
-                        </div>
-
-                        <!-- ETAPA 2 -->
-                        <div class="col-md-4">
-                            <div class="card h-100 text-center border-0 shadow-sm p-4">
-
-                                <div class="mb-3">
-                                    <i class="bi bi-search"
-                                       style="font-size: 45px; color: #1F4EA3;"></i>
-                                </div>
-
-                                <h5 class="fw-bold">2. Acompanhe a situação</h5>
-
-                                <p class="text-muted">
-                                    Acesse sua conta e acompanhe as atualizações
-                                    e o andamento da sua reclamação.
-                                </p>
-
-                            </div>
-                        </div>
-
-                        <!-- ETAPA 3 -->
-                        <div class="col-md-4">
-                            <div class="card h-100 text-center border-0 shadow-sm p-4">
-
-                                <div class="mb-3">
-                                    <i class="bi bi-people"
-                                       style="font-size: 45px; color: #1F4EA3;"></i>
-                                </div>
-
-                                <h5 class="fw-bold">3. Participe da melhoria</h5>
-
-                                <p class="text-muted">
-                                    Ajude a dar visibilidade aos problemas
-                                    e contribua para uma cidade melhor.
-                                </p>
-
-                            </div>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <h2 class="text-center mb-4">Estatísticas</h2>
-
-                <p class="text-center">
-                    Confira os números das reclamações registradas em nosso portal.
+                <p class="mt-2">
+                    Ainda não existem reclamações disponíveis.
                 </p>
 
-                <div class="row justify-content-center g-4">
-
-                    <!-- REGISTRADAS -->
-                    <div class="col-md-4">
-                        <div class="card border-primary text-bg-primary mb-3">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Reclamações registradas</h5>
-                                <h2 class="card-text">
-                        <span class="badge text-bg-light w-100"
-                              th:text="${totalRegistradas}">0</span>
-                                </h2>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- EM ANDAMENTO -->
-                    <div class="col-md-4">
-                        <div class="card border-warning text-bg-warning mb-3">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Em andamento</h5>
-                                <h2 class="card-text">
-                        <span class="badge text-bg-light w-100"
-                              th:text="${totalEmAndamento}">0</span>
-                                </h2>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- APROVADAS -->
-                    <div class="col-md-4">
-                        <div class="card border-success text-bg-success mb-3">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Aprovadas</h5>
-                                <h2 class="card-text">
-                        <span class="badge text-bg-light w-100"
-                              th:text="${totalAprovadas}">0</span>
-                                </h2>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
             </div>
 
-        </div>
+        </section>
 
     </div>
+</div>
 
+<!-- ESTILO DO CARROSSEL DE RECLAMAÇÕES -->
+<style>
 
+    .reclamacoes-container {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+    }
 
+    .reclamacoes-viewport {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+    }
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    .reclamacoes-track {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 12px 4px;
+    }
+
+    .reclamacoes-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .reclamacao-card {
+        flex: 0 0 calc((100% - 48px) / 3);
+        min-width: 0;
+        min-height: 530px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .foto-reclamacao {
+        display: block;
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        background-color: #f1f3f5;
+    }
+
+    .reclamacao-descricao {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 72px;
+    }
+
+   .seta-reclamacoes {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 50px;
+    border: none;
+    background: transparent;
+    color: #1F4EA3;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.seta-reclamacoes:hover {
+    color: #F2C230;
+    transform: scale(1.2);
+}
+
+    /* TABLET */
+    @media (max-width: 991px) {
+
+        .reclamacao-card {
+            flex-basis: calc((100% - 24px) / 2);
+        }
+
+    }
+
+    /* CELULAR */
+    @media (max-width: 576px) {
+
+        .reclamacoes-container {
+            gap: 5px;
+        }
+
+        .reclamacoes-track {
+            gap: 16px;
+        }
+
+        .reclamacao-card {
+            flex-basis: 100%;
+        }
+
+        .seta-reclamacoes {
+            flex-basis: 25px;
+            width: 25px;
+            font-size: 23px;
+        }
+
+    }
+
+</style>
+
+<!-- JAVASCRIPT DO CARROSSEL DE RECLAMAÇÕES -->
+<script>
+
+    function moverReclamacoes(direcao) {
+
+        const lista = document.getElementById("listaReclamacoes");
+
+        if (!lista) {
+            return;
+        }
+
+        const card = lista.querySelector(".reclamacao-card");
+
+        if (!card) {
+            return;
+        }
+
+        const larguraCard = card.getBoundingClientRect().width;
+
+        const espaco = window.innerWidth <= 576 ? 16 : 24;
+
+        lista.scrollBy({
+            left: direcao * (larguraCard + espaco),
+            behavior: "smooth"
+        });
+    }
+
+</script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
 
-    <footer class="text-center text-white py-3"
-            style="background-color: #1F4EA3;">
-        © 2027 Reclama Mairinque - Licença MIT.
-    </footer>
-</body>
+<!-- RODAPÉ -->
+<footer class="text-center text-white py-3"
+        style="background-color: #1F4EA3;">
 
+    © 2027 Reclama Mairinque - Licença MIT.
+
+</footer>
+
+</body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br"
       xmlns:th="http://www.thymeleaf.org">
@@ -11,7 +10,7 @@
 <div th:fragment="menu-content">
 
     <nav class="navbar navbar-expand-lg"
-         style="background-color: #1F4EA3; min-height: 80px;" >
+         style="background-color: #1F4EA3; min-height: 80px;">
 
         <div class="container-fluid px-4">
 
@@ -36,7 +35,6 @@
 
             </button>
 
-
             <!-- LINKS -->
             <div class="collapse navbar-collapse" id="menuPrincipal">
 
@@ -56,9 +54,9 @@
                             <a class="nav-link fw-semibold"
                                th:href="@{/pessoa/cadastro}"
                                style="background-color: #F2C230;
-                          color: #000;
-                          border-radius: 8px;
-                          padding: 10px 20px;">
+                                      color: #000;
+                                      border-radius: 8px;
+                                      padding: 10px 20px;">
                                 Criar conta
                             </a>
                         </li>
@@ -75,23 +73,24 @@
                                class="d-flex align-items-center">
 
                                 <img th:if="${session.pessoaLogada.foto != null
-                                  and !session.pessoaLogada.foto.isEmpty()}"
-                                     th:src="${session.pessoaLogada.foto}"                                             alt="Foto de perfil"
+                                             and !session.pessoaLogada.foto.isEmpty()}"
+                                     th:src="${session.pessoaLogada.foto}"
+                                     alt="Foto de perfil"
                                      class="rounded-circle"
                                      style="width: 45px;
-                                height: 45px;
-                                object-fit: cover;
-                                border: 2px solid #F2C230;">
+                                            height: 45px;
+                                            object-fit: cover;
+                                            border: 2px solid #F2C230;">
 
                                 <img th:unless="${session.pessoaLogada.foto != null
-                                      and !session.pessoaLogada.foto.isEmpty()}"
+                                                 and !session.pessoaLogada.foto.isEmpty()}"
                                      th:src="@{/img/perfil-padrao.png}"
                                      alt="Foto de perfil"
                                      class="rounded-circle"
                                      style="width: 45px;
-                                height: 45px;
-                                object-fit: cover;
-                                border: 2px solid #F2C230;">
+                                            height: 45px;
+                                            object-fit: cover;
+                                            border: 2px solid #F2C230;">
 
                             </a>
 
@@ -103,13 +102,13 @@
 
             </div>
 
-
         </div>
 
     </nav>
 
 </div>
 
+<!-- CONTEÚDO PRINCIPAL -->
 <main class="container py-5">
 
     <!-- TÍTULO -->
@@ -172,7 +171,6 @@
 
     </div>
 
-
     <!-- MENSAGEM QUANDO NÃO HOUVER RECLAMAÇÕES -->
     <div th:if="${#lists.isEmpty(ocorrencias)}"
          class="text-center p-5">
@@ -187,15 +185,14 @@
 
     </div>
 
-
     <!-- PUBLICAÇÕES -->
     <div class="row justify-content-center g-4"
          id="listaPublicacoes">
 
-        <div class="col-12 col-md-7 col-lg-5 card-ocorrencia"
+        <div class="col-12 col-md-6 col-lg-4 card-ocorrencia"
              th:each="ocorrencia : ${ocorrencias}">
 
-            <div class="card shadow-sm border rounded-3 overflow-hidden">
+            <div class="card shadow-sm border rounded-3 overflow-hidden h-100">
 
                 <!-- CABEÇALHO -->
                 <div class="card-body pb-2">
@@ -222,15 +219,19 @@
 
                 </div>
 
-
-                <!-- FOTO -->
+                <!-- FOTO DA RECLAMAÇÃO -->
                 <img th:if="${ocorrencia.fotoOcorrencia != null
-                                 and !ocorrencia.fotoOcorrencia.isEmpty()}"
+                             and !ocorrencia.fotoOcorrencia.isEmpty()}"
                      th:src="@{/foto_ocorrencia/{foto}(foto=${ocorrencia.fotoOcorrencia})}"
-                     class="card-img-top"
-                     alt="Foto da reclamação"
-                     style="max-height: 230px; object-fit: cover;">
+                     class="card-img-top imagem-ocorrencia"
+                     alt="Foto da reclamação">
 
+                <!-- IMAGEM PADRÃO QUANDO NÃO HOUVER FOTO -->
+                <img th:unless="${ocorrencia.fotoOcorrencia != null
+                                 and !ocorrencia.fotoOcorrencia.isEmpty()}"
+                     src="https://placehold.co/600x400?text=Ocorr%C3%AAncia%20Sem%20Imagem"
+                     class="card-img-top imagem-ocorrencia"
+                     alt="Ocorrência sem imagem">
 
                 <!-- INFORMAÇÕES -->
                 <div class="card-body">
@@ -252,7 +253,7 @@
 
                         <p class="mb-1"
                            th:if="${ocorrencia.rua != null
-                               and !ocorrencia.rua.isEmpty()}">
+                                   and !ocorrencia.rua.isEmpty()}">
 
                             <strong>Rua:</strong>
 
@@ -262,7 +263,7 @@
 
                         <p class="mb-0"
                            th:if="${ocorrencia.bairro != null
-                               and !ocorrencia.bairro.isEmpty()}">
+                                   and !ocorrencia.bairro.isEmpty()}">
 
                             <strong>Bairro:</strong>
 
@@ -279,7 +280,6 @@
         </div>
 
     </div>
-
 
     <!-- MENSAGEM DE PESQUISA SEM RESULTADOS -->
     <div id="semResultados"
@@ -298,6 +298,16 @@
 
 </main>
 
+<!-- ESTILIZAÇÃO DAS IMAGENS -->
+<style>
+
+    .imagem-ocorrencia {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+</style>
 
 <!-- FOOTER -->
 <footer class="text-center text-white py-3"
@@ -307,12 +317,10 @@
 
 </footer>
 
-
 <!-- BOOTSTRAP -->
 <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
         onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js';">
 </script>
-
 
 <!-- PESQUISA DO FEED -->
 <script>
@@ -324,7 +332,6 @@
     const mensagemSemResultados =
         document.getElementById("semResultados");
 
-
     pesquisaFeed.addEventListener("input", function () {
 
         const pesquisa = this.value
@@ -334,7 +341,6 @@
             .trim();
 
         let encontrados = 0;
-
 
         cards.forEach(function (card) {
 
@@ -347,13 +353,11 @@
 
             card.style.display = corresponde ? "" : "none";
 
-
             if (corresponde) {
                 encontrados++;
             }
 
         });
-
 
         mensagemSemResultados.style.display =
             encontrados === 0 ? "block" : "none";

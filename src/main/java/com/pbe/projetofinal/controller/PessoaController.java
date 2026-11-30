@@ -465,4 +465,8 @@ public class PessoaController {
 
         return "redirect:/pessoa/listagem";
     }
+    @GetMapping("/esqueci-senha")
+    public String esqueciSenha() {
+        return "pessoa/esqueci-senha";
+    }
 }
